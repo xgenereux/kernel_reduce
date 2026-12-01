@@ -1,0 +1,20 @@
+name = "kernel_reduce"
+version = "0.1.0"
+description = "Generate the kernel-friendly twin of a definition or theorem statement written in ordinary notation"
+keywords = ["kernel", "reflection", "metaprogramming"]
+license = "Apache-2.0"
+defaultTargets = ["KernelReduce"]
+testDriver = "KernelReduceTest"
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "KernelReduce"
+
+# The tests, built by `lake test`: every module under `KernelReduceTest/`.
+# `KernelReduceTest/Imports/` holds the modules that set up an import situation (functions of
+# another module, diamonds, a consumer `module` and a consumer plain file).
+[[lean_lib]]
+name = "KernelReduceTest"
+globs = ["KernelReduceTest.+"]
